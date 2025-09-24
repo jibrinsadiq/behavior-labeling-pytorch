@@ -1,0 +1,12 @@
+torch>=2.2
+torchvision
+opencv-python
+numpy
+pandas
+pyyaml
+tqdm
+scikit-learn
+wandb
+ruff
+black
+pytest

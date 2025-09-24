@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Lint & Test
+        run: |
+          ruff check .
+          black --check .
+          pytest -q
+      - name: Smoke train
+        run: python src/train.py --config configs/smoke.yaml --max_steps 5
+      - name: Build image
+        run: docker build -t ghcr.io/${{ github.repository }}/behavior:${{ github.sha }} .
